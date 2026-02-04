@@ -1,0 +1,27 @@
+name: Build Game
+on: [push]
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+          
+      - name: Install dependencies
+        run: |
+          pip install kivy pyinstaller
+          
+      - name: Build EXE
+        run: |
+          pyinstaller --onefile --windowed main.py
+          
+      - name: Upload Windows Build
+        uses: actions/upload-artifact@v4
+        with:
+          name: Windows-EXE-Build
+          path: dist/main.exe
